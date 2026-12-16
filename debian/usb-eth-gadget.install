@@ -1,2 +1,3 @@
 usr/lib/pt-display-port/ptusb0/setup
 lib/udev/rules.d
+lib/modprobe.d

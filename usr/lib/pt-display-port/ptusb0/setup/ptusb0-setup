@@ -75,6 +75,12 @@ remove_kernel_modules() {
 }
 
 load_kernel_modules() {
+	# already loaded at boot with the fixed address (modprobe.d): a reload
+	# would drop the USB link the host just set up
+	if [ "$(cat /sys/module/g_ether/parameters/dev_addr 2>/dev/null)" = "00:11:22:33:44:55" ] && [ -e /sys/class/net/ptusb0 ]; then
+		echo "g_ether already loaded with the fixed address; not reloading"
+		return
+	fi
 	remove_kernel_modules
 	# not needed in newer kernels
 	modprobe dwc2 || true
